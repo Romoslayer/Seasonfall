@@ -6,7 +6,7 @@ plugins {
 
 tasks.register('build') {
     group = 'build'
-    description = 'Runs the unit tests and builds the Fabric, NeoForge and Forge jars for the selected Minecraft version (-Pmc=26.2 or 26.3).'
+    description = 'Runs the unit tests and builds the Fabric, NeoForge and Forge jars for the selected Minecraft version (-Pmc=26.2, 26.3 or 26.4).'
     dependsOn ':Common:test', ':Fabric:build', ':NeoForge:build', ':Forge:build'
 }
 

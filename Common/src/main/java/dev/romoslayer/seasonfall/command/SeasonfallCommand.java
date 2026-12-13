@@ -1,7 +1,6 @@
 package dev.romoslayer.seasonfall.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import dev.romoslayer.seasonfall.Seasonfall;
@@ -23,6 +22,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 
@@ -35,6 +36,9 @@ import net.minecraft.world.level.block.Blocks;
  * /seasonfall reload                         re-read config/seasonfall.json
  */
 public final class SeasonfallCommand {
+	// Built here rather than taken from Commands.LEVEL_GAMEMASTERS, which 26.4 moved to CommandPermissionLevels
+	private static final PermissionCheck GAMEMASTERS = new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER);
+
 	private SeasonfallCommand() {
 	}
 
@@ -43,16 +47,16 @@ public final class SeasonfallCommand {
 		for (Season season : Season.values()) {
 			setSeason.then(Commands.literal(season.id())
 					.executes(c -> setSeason(c, season, 0))
-					.then(Commands.argument("percent", IntegerArgumentType.integer(0, 99))
-							.executes(c -> setSeason(c, season, IntegerArgumentType.getInteger(c, "percent")))));
+					.then(Commands.argument("percent", IntArgument.between(0, 99))
+							.executes(c -> setSeason(c, season, IntArgument.get(c, "percent")))));
 		}
 
 		dispatcher.register(Commands.literal("seasonfall")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(Commands.hasPermission(GAMEMASTERS))
 				.then(Commands.literal("season").executes(SeasonfallCommand::season))
 				.then(setSeason)
 				.then(Commands.literal("setday")
-						.then(Commands.argument("day", IntegerArgumentType.integer(1)).executes(SeasonfallCommand::setDay)))
+						.then(Commands.argument("day", IntArgument.atLeast(1)).executes(SeasonfallCommand::setDay)))
 				.then(Commands.literal("pause").executes(c -> pause(c, true)))
 				.then(Commands.literal("resume").executes(c -> pause(c, false)))
 				.then(Commands.literal("reload").executes(SeasonfallCommand::reload)));
@@ -117,7 +121,7 @@ public final class SeasonfallCommand {
 		if (clock == null) {
 			return 0;
 		}
-		int day = IntegerArgumentType.getInteger(context, "day");
+		int day = IntArgument.get(context, "day");
 		int length = clock.calendar().yearLengthDays();
 		if (day > length) {
 			context.getSource().sendFailure(Component.literal("The year only has " + length + " days"));

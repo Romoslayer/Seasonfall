@@ -5,6 +5,10 @@ plugins {
 version = "${mod_version}+${mc_version}"
 group = project.group
 
+// The few calls that differ between game versions (26.4 reworked command arguments) live in src/version/<mc>; only the
+// folder for the version being built is compiled
+sourceSets.main.java.srcDir "src/version/${mc_version}/java"
+
 base {
     archivesName = "${mod_id}-${project.name.toLowerCase()}"
 }
