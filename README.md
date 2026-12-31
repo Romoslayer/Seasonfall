@@ -15,7 +15,7 @@ responds according to its own climate.
 | **Seasonal temperature** | Each biome follows a yearly temperature curve scaled to its climate. Temperate plains swing strongly, jungles barely change, deserts get cooler but stay dry, snowy biomes stay below freezing all year. |
 | **Snow and rain** | Where the season makes a biome cold enough, rain falls as snow and settles, using the game's own weather. Nothing is placed when winter starts. |
 | **Freezing** | Still water freezes the same way it does in snowy biomes: gradually, from the edges in. |
-| **Thaw** | Once a biome warms past the thaw temperature, snow open to the sky melts a layer at a time and exposed ice turns back into water, on the same random ticks the game uses to melt them next to a torch. Roofed/indoor snow and ice are left alone. |
+| **Thaw** | Once a biome warms past the thaw temperature, snow open to the sky melts a layer at a time and exposed ice turns back into water, on the same random ticks the game uses to melt them next to a torch. Snow and ice under trees thaw too; under a real roof they are left alone. |
 | **Foliage and grass** | Seasonal tints per biome style: light yellow-green spring leaves, deep summer green, autumn yellow-orange-brown leaves over olive-tawny grass, grey winter leaves and grass. Evergreen, tropical and arid biomes change much less. |
 | **Crops and plants** | Growth speed multipliers by crop group (default, warm-season, cool-season, general vegetation), scaled by how seasonal the local biome is. Each season's speed holds for most of that season and blends into the next around the turn of the season, so a speed of 0 stops growth for nearly the whole season. Crops under glass grow at least at normal speed all year. |
 | **Day length** | Longer days in summer, longer nights in winter. A full day still takes 24000 ticks. |
@@ -199,7 +199,7 @@ up on either side; `dayLength.seasonalDayLength` still switches seasonal day len
 - Seasonal day length takes over the overworld clock's speed (`/time rate`), except with Daybreak installed. Turn off
   `dayLength.seasonalDayLength` if you use `/time rate` yourself.
 - Exposed snow layers and ice in seasonal biomes melt when it is warm, including player-placed ones. Use packed or blue
-  ice, or put a roof over them.
+  ice, or put a roof over them (leaves do not count as one).
 - New chunks generate with each biome's normal climate; seasonal snow and ice only come from weather afterwards.
 - The seasons only apply on the server thread. Turning off `freezing.seasonalFreezing` or `snow.seasonalSnowPersistence`
   makes water freeze, or snow settle, as in vanilla; with seasonal snow off, players are also sent each biome's normal

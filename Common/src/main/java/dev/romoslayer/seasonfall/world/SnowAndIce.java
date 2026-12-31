@@ -20,7 +20,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * season has made a biome cold enough. Once it warms past the thaw temperature they melt on the same random ticks the
  * game melts them on next to a torch, so the snow goes gradually rather than all at once.
  * <p>
- * Only snow and ice open to the sky are touched, so anything built indoors stays as it is.
+ * Only snow and ice open to the sky are touched, so anything built indoors stays as it is. Leaves do not count as a roof:
+ * snow and ice under a tree thaw like the rest.
  */
 public final class SnowAndIce {
 	private SnowAndIce() {
@@ -65,8 +66,8 @@ public final class SnowAndIce {
 		return temperature >= SeasonfallConfig.get().freezing.thawTemperatureThreshold;
 	}
 
-	/** Nothing above but air or other things that do not stop rain: the same place snow would settle or water freeze. */
+	/** Nothing above but air, leaves or other things that do not stop rain. */
 	private static boolean isOpenToSky(ServerLevel level, BlockPos pos) {
-		return pos.getY() + 1 >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
+		return pos.getY() + 1 >= level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
 	}
 }
